@@ -1,3 +1,3 @@
-# weixin_miniAPP
+# Test_APP_CodeBuddy
 
-微信小程序项目。
+ WorkBuddy Code中创建的测试项目
