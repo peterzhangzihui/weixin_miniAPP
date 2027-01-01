@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkBuddy Code 多 Agent 协作 · 速查</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef3fb;
+    --text: #1b2434; --muted: #5b6577; --line: #d9e1ee;
+    --accent: #2563eb; --nav-bg: #2563eb; --nav-tx: #e8f0ff;
+    --nav-active-bg: #ffffff; --nav-active-tx: #1e40af;
+    --good: #15803d; --warn: #b45309; --bad: #b91c1c;
+    --shadow: 0 6px 22px rgba(30, 64, 175, 0.08);
+  }
+  body.dark {
+    --bg: #171c26; --surface: #1e2430; --surface-2: #252b38;
+    --text: #e6ebf5; --muted: #9aa6bb; --line: #34405a;
+    --accent: #4b8dff; --nav-bg: #1e40af; --nav-tx: #e8f0ff;
+    --nav-active-bg: #ffffff; --nav-active-tx: #1e40af;
+    --good: #4ade80; --warn: #fbbf24; --bad: #f87171;
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    font-size: 15px; line-height: 1.65; transition: background .2s, color .2s;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 5px; padding: 1px 5px; word-break: break-all;
+  }
+  pre {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); border-radius: 8px;
+    padding: 10px 14px; margin: 8px 0; overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+    line-height: 1.6; white-space: pre;
+  }
+  nav.topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--nav-bg); color: var(--nav-tx);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+  }
+  .nav-inner {
+    max-width: 1040px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand { font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; }
+  .nav-links a {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    font-size: 13px; color: var(--nav-tx); border: 1px solid rgba(255,255,255,.28);
+    white-space: nowrap; text-decoration: none;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,.16); }
+  .nav-links a.active {
+    background: var(--nav-active-bg); color: var(--nav-active-tx);
+    border-color: #fff; font-weight: 700;
+  }
+  .theme-toggle {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.14);
+    color: #fff; cursor: pointer; display: inline-flex; align-items: center;
+    justify-content: center; padding: 0;
+  }
+  .theme-toggle:hover { background: rgba(255,255,255,.26); }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  body:not(.dark) .icon-sun { display: none; }
+  body.dark .icon-moon { display: none; }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 56px; }
+  header.hero {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 22px; box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 23px; line-height: 1.35; }
+  .hero .formula {
+    background: var(--surface-2); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 10px 14px; margin: 8px 0 6px;
+    font-size: 16px; font-weight: 700;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 0; }
+  section {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 22px 18px; box-shadow: var(--shadow);
+    margin-bottom: 16px; scroll-margin-top: 72px;
+  }
+  section h2 {
+    margin: 0 0 10px; font-size: 18px;
+    border-left: 5px solid var(--accent); padding-left: 10px;
+  }
+  section h3 { margin: 14px 0 6px; font-size: 15px; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse; min-width: 700px; font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--line); padding: 8px 11px;
+    vertical-align: top; text-align: left;
+  }
+  th { background: var(--nav-bg); color: #fff; font-weight: 700; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; }
+  .good { color: var(--good); font-weight: 700; }
+  .bad { color: var(--bad); font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .box h3 { margin: 0 0 6px; font-size: 15px; }
+  .box ul { margin: 0; }
+  .callout {
+    background: var(--surface-2); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 10px 14px; margin: 8px 0; font-weight: 700;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 4px; }
+  @media (max-width: 780px) {
+    .brand { display: none; }
+    .nav-inner { padding: 8px 10px; gap: 8px; }
+    .nav-links a { font-size: 12px; padding: 4px 9px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 20px; }
+    section { padding: 14px 14px 16px; }
+    header.hero { padding: 14px 14px; }
+  }
+  @media print {
+    nav.topnav { display: none; }
+    body { background: #fff; color: #111; }
+    section, header.hero { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="章节导航">
+  <div class="nav-inner">
+    <span class="brand">多 Agent 协作速查</span>
+    <div class="nav-links" id="navLinks">
+      <a href="#core">核心结论</a>
+      <a href="#ways">三条路对照</a>
+      <a href="#steps">操作步骤</a>
+      <a href="#pack">团队包结构</a>
+      <a href="#notes">注意点</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" title="切换深色 / 浅色" aria-label="切换深色 / 浅色">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <h1>WorkBuddy Code 多 Agent 协作 · 速查</h1>
+    <div class="formula">输入框里没有「多选 Agent」的入口。允许多个 Agent 一起干活的只有三条路：子代理委派（点名触发，不在下拉里）、手动智能体（下拉里但只能单选）、团队模式（下拉可见且多成员并行）。</div>
+    <p class="meta">整理：2027-01-01 ｜ 当时环境：WorkBuddy Code V5.1.1，用户目录 <code>C:\Users\ZLS</code> ｜ 配套：<a href="WorkBuddy-Code设置与项目技能排查-速查页-20270101.html">设置与项目技能排查</a>、<a href="WorkBuddy三设计入口与任务迁移-速查页-20270101.html">三设计入口与任务迁移</a></p>
+  </header>
+
+  <section id="core">
+    <h2>核心结论</h2>
+    <ul>
+      <li><b>建了 Agent ≠ 会在输入框里出现</b>：设置里建的两个用户级 Agent（<code>用户测试</code> 自动调用、<code>案例测试</code> 手动指定）只是两个「单个助手」，不会自动变成可同时调用的多个 Agent。</li>
+      <li><b>只有 <code>manual</code> 会出现在输入框下拉里</b>：位置是输入框底部模式选择器 →「自定义智能体」，但<b>只能单选</b>——选它等于切换当前对话的角色，不是多 Agent 并行，也不是「手动启动一次子任务」。</li>
+      <li><b>只有 <code>agentic</code> 才是委派</b>：它<b>不在下拉里显示</b>，由主 Agent 派发、独立上下文干活、只把结果回主 Agent。触发靠消息里点名，或主 Agent 按 Description 判断是否委派。</li>
+      <li><b>团队（Team）是唯一「下拉可见 + 多成员并行」的正规入口</b>：主理人拆任务→成员并行/协作→主理人汇总；成员间可直接沟通、共享任务列表。</li>
+      <li><b>团队包不会自动引用你已有的用户级 Agent</b>：要把它们的提示词复制进团队包的 <code>agents/*.md</code>。</li>
+    </ul>
+  </section>
+
+  <section id="ways">
+    <h2>三条路对照</h2>
+    <div class="table-wrap">
+      <table class="wrap">
+        <thead>
+          <tr><th>方式</th><th>对应设置写法</th><th>输入框怎么触发</th><th>是否多个同时工作</th><th>典型用途</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>子代理委派<br><code>agentic</code></td>
+            <td>你已建的 <code>用户测试</code>（自动调用）</td>
+            <td>下拉里不显示；在消息里<b>点名</b>，或由主 Agent 按 Description 判断委派</td>
+            <td class="good">是：可并行派发多个，各自独立上下文，结果回主 Agent</td>
+            <td>边界清晰的只读检查、调研、排查</td>
+          </tr>
+          <tr>
+            <td>手动智能体<br><code>manual</code></td>
+            <td>你已建的 <code>案例测试</code>（手动指定）</td>
+            <td>输入框底部模式下拉 →「自定义智能体」→ 选中后直接对话</td>
+            <td class="bad">否：只能单选，换的是当前对话角色</td>
+            <td>持续澄清需求、按固定角色对话</td>
+          </tr>
+          <tr>
+            <td>团队模式<br>Team</td>
+            <td>独立团队包，需安装到用户级；与上面两个无直接关系</td>
+            <td>安装后在输入框底部模式下拉选团队（当前显示为「标准」的位置）</td>
+            <td class="good">是：主理人 + 多成员，成员可直接沟通、共享任务列表</td>
+            <td>需要讨论、协调分工、跨模块并行的复杂任务</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">补充：子代理只需委派边界清晰的子任务并收回结果；团队适合需要共享发现、相互质疑、协调分工的工作。按顺序推进、集中改同一文件的任务，用单个对话更快。</p>
+  </section>
+
+  <section id="steps">
+    <h2>操作步骤</h2>
+
+    <h3>1）立刻可试：不装任何东西，直接临时组队</h3>
+    <p class="small">在输入框用自然语言描述需要的团队与分工，AI 自行创建成员、分配任务、完成后汇总。适用于 5.0 及以上版本的团队模式。</p>
+<pre>为「xxx」组建团队，并行评估三个方面：
+- 用户体验：命令结构与输出是否易读、易用
+- 技术架构：扫描与索引方案、性能与扩展性
+- 质疑：方案的漏洞、边界情况与反例</pre>
+
+    <h3>2）要让团队「显示在输入框下拉」：安装或导入</h3>
+    <ol>
+      <li><code>设置 → 团队</code>页，右上角点<b>团队市场</b>，确认顶部分类为「团队」。</li>
+      <li>选中来源标签，在目标团队卡片点 <code>+</code> 安装（固定装到用户级，无项目/本地作用域）。</li>
+      <li>已有本地团队包：<code>设置 → 团队 → 导入团队</code>，选中团队包文件夹。</li>
+      <li>回到会话，在输入框底部<b>模式下拉</b>选择该团队，再描述任务。选择只对当前会话生效。</li>
+      <li>没有合适来源时，可在来源标签行末尾点 <code>+</code> 添加团队市场源（<code>marketplace.json</code> 或本地目录）。</li>
+    </ol>
+
+    <h3>3）让自建的 <code>用户测试</code> / <code>案例测试</code> 成为团队成员</h3>
+    <ol>
+      <li>新建一个团队包文件夹（结构见下一节），把这两个 Agent 的 System Prompt 分别贴进 <code>agents/</code> 下的 Markdown。</li>
+      <li>在 <code>plugin.json</code> 写好 <code>teamInfo</code> 与 <code>members</code>，并让 <code>agentName</code> 与 <code>settings.json</code> 的主理人名一致。</li>
+      <li><code>设置 → 团队 → 导入团队</code>，选该文件夹；回到会话在模式下拉选中它。</li>
+    </ol>
+
+    <h3>4）验证是否真的在跑</h3>
+    <ul>
+      <li><b>团队</b>：主对话里有成员任务卡片，输入框上方汇总正在工作的成员；点卡片可看该成员的真实会话回放。</li>
+      <li><b>子代理</b>：看步骤里有没有<b>带名字的 Agent 工具调用</b>；没有就是没调用，首次验证请直接在消息里点名。</li>
+      <li>下拉里能不能看到，只是「配没配好」，不代表已经调用过。</li>
+    </ul>
+  </section>
+
+  <section id="pack">
+    <h2>团队包结构（要自定义团队时照抄）</h2>
+<pre>我的团队/
+├── .codebuddy-plugin/
+│   └── plugin.json          # 必须：expertType 填 "team" 才被识别为团队
+├── agents/
+│   ├── 主理人.md             # 主理人：拆任务、调度、汇总
+│   ├── 成员A.md
+│   └── 成员B.md
+├── settings.json            # {"agent": "主理人名"}
+├── skills/                  # 可选：团队共享技能
+├── .mcp.json                # 可选：团队依赖的 MCP 服务
+└── README.md</pre>
+    <div class="table-wrap" style="margin-top:10px;">
+      <table class="wrap">
+        <thead><tr><th>文件 / 字段</th><th>作用</th><th>要点</th></tr></thead>
+        <tbody>
+          <tr><td><code>plugin.json</code></td><td>团队清单</td><td>必填：<code>name</code>、<code>version</code>、<code>description</code>、<code>author</code>、<code>agents</code>、<code>expertType:"team"</code>、<code>agentName</code>、<code>teamInfo</code>、<code>members</code>；展示文案用中英双语。</td></tr>
+          <tr><td><code>expertType</code></td><td class="warn">团队识别开关</td><td>不填或填别的值就不算团队，不会出现在团队市场/团队页。</td></tr>
+          <tr><td><code>agents/*.md</code></td><td>成员与主理人定义</td><td>frontmatter 写 <code>name</code>、<code>description</code>；可选 <code>displayName</code>、<code>profession</code>、<code>maxTurns</code>（主理人通常更大）。正文写职责、输入、输出格式。</td></tr>
+          <tr><td><code>settings.json</code></td><td>指定默认 Agent</td><td>写 <code>{"agent": "主理人名"}</code>，与 <code>agentName</code> 保持一致。</td></tr>
+          <tr><td><code>teamInfo</code></td><td>主理人/成员名单</td><td><code>{ "leadAgent": "主理人名", "memberAgents": ["成员A","成员B"] }</code>。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">团队包<b>不声明 <code>tools</code></b>：工具权限由系统统一分配。主理人的提示词里写清分工、阶段与汇总规则，并写明「成员产出必须由成员本人完成，不能代写」。</p>
+  </section>
+
+  <section id="notes">
+    <h2>注意点与易踩坑</h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>两种智能体的存放位置不同</h3>
+        <ul>
+          <li><code>agentic</code> 子代理在 <code>.codebuddy/agents/</code>（用户级 <code>~/.codebuddy/agents/</code>）。</li>
+          <li><code>manual</code> 手动智能体由设置页管理，存 <code>.codebuddy/manual-agents/</code>。</li>
+          <li>不要给 <code>agents/*.md</code> 加 <code>agentMode: manual</code> 来伪装手动智能体，不生效。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>安装 ≠ 启用</h3>
+        <ul>
+          <li>装团队时固定写用户级，不提供项目/本地作用域选择。</li>
+          <li>安装不会自动启用团队，也不会切换当前会话。</li>
+          <li>需在会话的模式下拉里主动选择，且只对当前会话生效。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>上下文不共享</h3>
+        <ul>
+          <li>子代理不继承主对话完整历史；成员各有独立上下文。</li>
+          <li>交接要写全：目标、相关文件、已定方案、约束、验收标准。</li>
+          <li>不要只说「按刚才说的做」。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>并行前先划清修改范围</h3>
+        <ul>
+          <li>成员增多 → 交接/协调/Token 开销同步增加，不要为小任务凑人选。</li>
+          <li>不同成员负责不同文件；同文件要排先后。</li>
+          <li>安装依赖、改公共配置、操作同一测试库也要协调。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:12px;">如果输入框下拉里看不到自定义智能体或团队：先确认是否仍在「新建任务」空态（先进任务会话再看）；再确认是不是 <code>agentic</code> 子代理（它本来就不在下拉里）；若当时是 V5.1.1 工作台，未把团队接进下拉，可在 IDE 选好团队/手动智能体后，延续同一会话到工作台。</div>
+  </section>
+
+  <footer>精简版：核心结论 / 三条路对照 / 操作步骤 / 团队包结构 / 注意点。</footer>
+</main>
+
+<script>
+(function () {
+  var body = document.body;
+  var KEY = 'wb-multi-agent-quickref-theme';
+  var toggle = document.getElementById('themeToggle');
+  try { if (localStorage.getItem(KEY) === 'dark') body.classList.add('dark'); } catch (e) {}
+  toggle.addEventListener('click', function () {
+    body.classList.toggle('dark');
+    try { localStorage.setItem(KEY, body.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+  });
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navLinks a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function updateActive() {
+    var current = sections[0], offset = 100;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= offset) current = sections[i];
+    }
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) {
+      current = sections[sections.length - 1];
+    }
+    links.forEach(function (a) {
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('resize', updateActive);
+  updateActive();
+})();
+</script>
+</body>
+</html>
