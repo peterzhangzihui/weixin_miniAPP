@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkBuddy Code 设置与项目技能 · 速查</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef3fb;
+    --text: #1b2434; --muted: #5b6577; --line: #d9e1ee;
+    --accent: #2563eb; --nav-bg: #2563eb; --nav-tx: #e8f0ff;
+    --nav-active-bg: #ffffff; --nav-active-tx: #1e40af;
+    --good: #15803d; --warn: #b45309; --bad: #b91c1c;
+    --shadow: 0 6px 22px rgba(30, 64, 175, 0.08);
+  }
+  body.dark {
+    --bg: #171c26; --surface: #1e2430; --surface-2: #252b38;
+    --text: #e6ebf5; --muted: #9aa6bb; --line: #34405a;
+    --accent: #4b8dff; --nav-bg: #1e40af; --nav-tx: #e8f0ff;
+    --nav-active-bg: #ffffff; --nav-active-tx: #1e40af;
+    --good: #4ade80; --warn: #fbbf24; --bad: #f87171;
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    font-size: 15px; line-height: 1.65; transition: background .2s, color .2s;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 5px; padding: 1px 5px; word-break: break-all;
+  }
+  nav.topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--nav-bg); color: var(--nav-tx);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+  }
+  .nav-inner {
+    max-width: 1040px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand { font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; }
+  .nav-links a {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    font-size: 13px; color: var(--nav-tx); border: 1px solid rgba(255,255,255,.28);
+    white-space: nowrap; text-decoration: none;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,.16); }
+  .nav-links a.active {
+    background: var(--nav-active-bg); color: var(--nav-active-tx);
+    border-color: #fff; font-weight: 700;
+  }
+  .theme-toggle {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.14);
+    color: #fff; cursor: pointer; display: inline-flex; align-items: center;
+    justify-content: center; padding: 0;
+  }
+  .theme-toggle:hover { background: rgba(255,255,255,.26); }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  body:not(.dark) .icon-sun { display: none; }
+  body.dark .icon-moon { display: none; }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 56px; }
+  header.hero {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 22px; box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 23px; line-height: 1.35; }
+  .hero .formula {
+    background: var(--surface-2); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 10px 14px; margin: 8px 0 6px;
+    font-size: 16px; font-weight: 700;
+  }
+  .meta { font-size: 12px; color: var(--muted); margin: 0; }
+  section {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 22px 18px; box-shadow: var(--shadow);
+    margin-bottom: 16px; scroll-margin-top: 72px;
+  }
+  section h2 {
+    margin: 0 0 10px; font-size: 18px;
+    border-left: 5px solid var(--accent); padding-left: 10px;
+  }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse; min-width: 700px; font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--line); padding: 8px 11px;
+    vertical-align: top; text-align: left;
+  }
+  th { background: var(--nav-bg); color: #fff; font-weight: 700; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; }
+  .good { color: var(--good); font-weight: 700; }
+  .bad { color: var(--bad); font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .box h3 { margin: 0 0 6px; font-size: 15px; }
+  .box ul { margin: 0; }
+  .callout {
+    background: var(--surface-2); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 10px 14px; margin: 8px 0; font-weight: 700;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 4px; }
+  @media (max-width: 780px) {
+    .brand { display: none; }
+    .nav-inner { padding: 8px 10px; gap: 8px; }
+    .nav-links a { font-size: 12px; padding: 4px 9px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 20px; }
+    section { padding: 14px 14px 16px; }
+    header.hero { padding: 14px 14px; }
+  }
+  @media print {
+    nav.topnav { display: none; }
+    body { background: #fff; color: #111; }
+    section, header.hero { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="章节导航">
+  <div class="nav-inner">
+    <span class="brand">设置速查</span>
+    <div class="nav-links" id="navLinks">
+      <a href="#tabs">7 个页签</a>
+      <a href="#core">核心结论</a>
+      <a href="#confuse">易混点</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" title="切换深色 / 浅色" aria-label="切换深色 / 浅色">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <h1>WorkBuddy Code 设置与项目技能 · 速查</h1>
+    <div class="formula">技能市场点 + 装到用户级，不会进项目技能；第 5 个页签是「集成」不是「审批」；智能体分两维度——用户/项目 × 自动/手动。</div>
+    <p class="meta">整理：2027-01-01 ｜ 当时环境：用户目录 <code>C:\Users\ZLS</code>，工作区 <code>20270101114307-lwko7m81</code>，V5.1.1 ｜ 配套：<a href="WorkBuddy三设计入口与任务迁移-速查页-20270101.html">三设计入口与任务迁移</a></p>
+  </header>
+
+  <section id="tabs">
+    <h2>框架：WorkBuddy Code 设置 7 个页签</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>页签</th>
+            <th>管什么</th>
+            <th>关键位置 / 要点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>技能</td><td>用户技能 / 项目技能分页，启停、导入、技能市场</td><td>用户：<code>~/.codebuddy/skills/</code>；项目：<code>&lt;项目根&gt;/.codebuddy/skills/</code></td></tr>
+          <tr><td>MCP</td><td>外部工具服务器：来源、状态、工具、单个启停；MCP 市场与配置</td><td><code>~/.codebuddy/mcp.json</code>，或由插件提供</td></tr>
+          <tr><td>插件</td><td>启停、卸载；能力包可含技能、命令、Agent、MCP、Hook</td><td><code>~/.codebuddy/plugins/installed_plugins.json</code>、<code>enabledPlugins</code></td></tr>
+          <tr><td>团队</td><td>多个 AI 成员并行分工、共享任务列表、可直接沟通；团队市场 / 导入</td><td>固定用户级，<b>不会自动启用</b>，需在对话里选择</td></tr>
+          <tr><td>集成</td><td>官方预配置、自带授权流程的 MCP 服务</td><td>名单：Supabase、CloudBase、Cloud Studio、EdgeOne、Lighthouse；按工作区绑定；<b>仅标准模式可用</b></td></tr>
+          <tr><td>规则</td><td>项目/用户长期约束，类型：总是 / 智能体请求 / 手动；CODEBUDDY.md</td><td><code>.codebuddy/rules/</code>、<code>~/.codebuddy/rules/</code>；<b>改动后需新建对话才生效</b></td></tr>
+          <tr><td>智能体</td><td>自定义 Agent：自动子代理 / 手动智能体，用户级或项目级</td><td><code>agents/</code>（自动）、<code>manual-agents/</code>（手动）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">说明：这是对话面板右上角齿轮打开的聊天设置，不是 IDE 全局设置；工作台任务标题栏的「设置」进入的也是同一页面。</p>
+  </section>
+
+  <section id="core">
+    <h2>核心结论</h2>
+    <ul>
+      <li><b>项目技能为空是正常的</b>：市场点 <code>+</code> 固定装进用户技能（<code>registry.json</code> 里 <code>scope=user</code>），不会进项目技能；去「用户技能」页签看，仍看不到就新建对话再看。</li>
+      <li><b>四者关系一句话</b>：集成 = 官方预设 + 授权流程的特殊 MCP；MCP = 通用外部工具接入协议；插件 = 可打包 MCP/技能/命令/Agent/Hook 的能力包；技能 = 只给流程文档，不连外部服务。</li>
+      <li><b>场景选法</b>：Supabase / CloudBase / 官方部署 → 集成；名单外的内部 API、数据库、自写脚本 → MCP；装整套工作流或分发同事 → 插件；只要方法步骤 → 技能。</li>
+      <li><b>冲突规则</b>：连 Supabase 集成时，用户 MCP 同名 <code>supabase</code> 暂时隐藏，断开恢复；插件自带 MCP 与用户同名以插件为准，但用户 <code>mcp.json</code> 显式 <code>disabled</code> 仍可停用。</li>
+      <li><b>智能体两维度</b>：用户级（所有项目可用）vs 项目级（仅该项目根，随仓库共享，重名项目级覆盖用户级）；自动（agentic 子代理）vs 手动（manual 智能体）。</li>
+      <li><b>确认调用看执行记录</b>：自动子代理会在步骤里出现带名字的 Agent 工具调用（没有 = 没调用，初测建议点名）；团队看成员任务卡片与输入框上方成员汇总。不要看输入框下拉就当调用了。</li>
+    </ul>
+  </section>
+
+  <section id="confuse">
+    <h2>易混点</h2>
+
+    <h3 style="margin:12px 0 6px;font-size:15px;">集成 / MCP / 插件 / 技能</h3>
+    <div class="table-wrap">
+      <table class="wrap">
+        <thead>
+          <tr><th>维度</th><th>集成</th><th>MCP</th><th>插件</th><th>技能</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>覆盖范围</td><td>官方固定名单</td><td>任何第三方或自写服务</td><td>任何第三方整套能力</td><td>单个方法流程</td></tr>
+          <tr><td>配置成本</td><td>最低：点连接 + 授权</td><td>中：写 json 或市场装</td><td>低：市场点 <code>+</code></td><td>低：放 skills 目录</td></tr>
+          <tr><td>生效范围</td><td>只绑定的项目生效，仅标准模式</td><td>用户级，所有项目生效</td><td>由启停与会话范围控制</td><td>用户级或项目级</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2" style="margin-top:12px;">
+      <div class="box">
+        <h3>用户级 vs 项目级智能体</h3>
+        <ul>
+          <li>换项目还用 → 用户级；只属这个仓库或团队 → 项目级。</li>
+          <li>项目级只有在项目根目录打开或被选为任务工作目录时才加载。</li>
+          <li>用户级只在本机，不随仓库共享。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>自动 vs 手动智能体</h3>
+        <ul>
+          <li>自动（<code>agents/</code>）：<b>不出现在模式下拉</b>，由主 Agent 委派；在「标准」对话里点名触发。</li>
+          <li>手动（<code>manual-agents/</code>）：出现在模式下拉「自定义智能体」，选中后直接对话。</li>
+          <li>只写 name / description 放在 <code>agents/</code> 就是自动，不能冒充手动。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>下拉里看不到？先排除这三点</h3>
+        <ul>
+          <li>它可能是自动子代理，本来就不在下拉里。</li>
+          <li>工作台截图若是「新建任务」空态：<b>先进任务会话</b>再看下拉。</li>
+          <li>当时 V5.1.1 工作台未把团队接进下拉：在 IDE 选好团队/手动智能体后，延续同一会话到工作台。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>旧会话与当前项目</h3>
+        <ul>
+          <li>新建/修改智能体后不显示：新建或打开一个对话再看，别用旧会话。</li>
+          <li>IDE 确认当前项目：看<b>标题栏</b>、资源管理器顶层、终端 <code>pwd</code>。</li>
+          <li>不要看面包屑：可能打开的是用户级文件（如 <code>~/.codebuddy/rules/</code>），在工作区之外。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>精简版：只保留框架、核心结论、易混点。</footer>
+</main>
+
+<script>
+(function () {
+  var body = document.body;
+  var KEY = 'wb-settings-quickref-theme';
+  var toggle = document.getElementById('themeToggle');
+  try { if (localStorage.getItem(KEY) === 'dark') body.classList.add('dark'); } catch (e) {}
+  toggle.addEventListener('click', function () {
+    body.classList.toggle('dark');
+    try { localStorage.setItem(KEY, body.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+  });
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navLinks a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function updateActive() {
+    var current = sections[0], offset = 100;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= offset) current = sections[i];
+    }
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) {
+      current = sections[sections.length - 1];
+    }
+    links.forEach(function (a) {
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('resize', updateActive);
+  updateActive();
+})();
+</script>
+</body>
+</html>
